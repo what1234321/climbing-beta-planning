@@ -1,0 +1,10 @@
+profile,algorithm,path,moves,cost,expanded
+flexible,BFS,0-1-4,2,9.61,4
+flexible,Dijkstra,0-2-3-4,3,4.825745497501078,5
+flexible,A*,0-2-3-4,3,4.825745497501078,4
+power,BFS,0-1-4,2,4.303999999999999,4
+power,Dijkstra,0-1-4,2,4.303999999999999,4
+power,A*,0-1-4,2,4.303999999999999,3
+balanced,BFS,0-1-4,2,6.709999999999999,4
+balanced,Dijkstra,0-2-3-4,3,5.779884317045945,5
+balanced,A*,0-2-3-4,3,5.779884317045945,5

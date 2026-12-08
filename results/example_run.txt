@@ -1,0 +1,6 @@
+BFS      path=[0, 1, 4] moves=2 cost=9.6100 expanded=4
+Dijkstra path=[0, 2, 3, 4] moves=3 cost=4.8257 expanded=5
+A*       path=[0, 2, 3, 4] moves=3 cost=4.8257 expanded=4
+BFS      path=[0, 1, 4] moves=2 cost=4.3040 expanded=4
+Dijkstra path=[0, 1, 4] moves=2 cost=4.3040 expanded=4
+A*       path=[0, 1, 4] moves=2 cost=4.3040 expanded=3

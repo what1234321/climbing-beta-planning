@@ -1,2 +1,45 @@
-# climbing-beta-planning
-Advanced Algorithms: personalized climbing route planning with BFS, Dijkstra and A*. Synthetic data only.
+# Personalized Climbing Route Planning
+
+고급 알고리즘 개인 프로젝트: 동일한 합성 홀드 그래프에서 BFS, Dijkstra, A* 비교.
+
+## 실행
+Python 3.10 이상. 탐색, 실험, 테스트는 표준 라이브러리만 사용한다.
+
+```bash
+python -m unittest -v
+python planner.py --demo --profile flexible
+python planner.py --demo --profile power
+python planner.py --size 100 --seed 11 --layout uniform --profile balanced
+python benchmark.py
+python -m pip install -r requirements.txt
+python plot_results.py
+```
+
+## 파일
+- `planner.py`: 그래프 생성, 개인화 비용 모델, 세 탐색 알고리즘.
+- `data/demo.json`: 두 가지 베타를 갖는 합성 예시. 실제 영상 좌표를 측정한 자료가 아니다.
+- `benchmark.py`: 4개 규모 × 2개 분포 × 5개 시드 × 3개 프로필 × 3개 탐색 × 20회.
+- `results/measurements.csv`: 조건별 중간 실행 시간(µs), 최소/최대, 확장 노드, 모델 비용, 무브 수, 최적 비용 비율.
+- `results/demo.csv`, `results/environment.txt`: 데모 결과와 실행 환경.
+- `plot_results.py`: 실험 결과를 그래프로 변환한다.
+- `test_planner.py`: 최소 비용, 최소 간선 수, 휴리스틱 일관성, 재현성 및 예외 사례 검증.
+
+## 모델
+홀드 좌표는 가상 단위이며 실제 cm가 아니다. 그래프는 6×10 영역에 생성하고 시작점과 목표점 사이에 11개 노드의 연결 가능한 기본 사슬을 둔다. 1.9 이하인 양의 거리의 두 노드를 양방향으로 연결한다. 두 분포(균일/군집)에서 동일 규칙을 사용한다. 간선 유형은 거리와 방향에 따른 단순 대리 변수다(동적/하이 스텝/밸런스/일반). 실제 동작 가능성을 판별하는 것은 아니다.
+
+비용 c = d + 2 max(0,d-r) + d·a_m. r은 가상 리치 선호 한계, a_m은 무브 유형별 비음수 계수. 프로필 3개는 모두 실측 인체 모형이 아닌 실험 변수다. 거리 d 이하로 비용이 내려가지 않으므로 A*의 목표 직선거리 휴리스틱이 일관적이다. BFS는 최소 간선 수, Dijkstra와 A*는 같은 비용 함수의 최소값을 목표로 한다. 세 알고리즘 모두 동일 그래프와 비용에 대해 평가되며 BFS는 모델 비용 최적화의 단순 기준선이다.
+
+실행시간은 비용 계산과 그래프 생성 제외, 경로 복원 포함. 조건별 20회 중앙값을 사용하고 그래프 크기별 15개 조건(5 시드 × 3 프로필)의 중앙값 평균을 그린다. 확장 노드는 유효한 큐/힙 추출(목표 포함) 수다. 실행 시간은 환경에 따라 달라진다.
+
+## 제한 및 데이터
+모든 실험은 합성 그래프이며 실제 완등 확률, 근력 또는 생체역학을 예측하지 않는다. 영상은 연구 동기를 위한 정성적 자료에 한한다. 원본 영상·개인 신체 정보는 이 공개용 코드에 포함하지 않는다. 고정 면적에서 N이 증가하면 간선 밀도도 증가하므로 시간 차이는 N만의 효과로 해석하면 안 된다.
+
+## 출처 및 AI 이용
+- E. F. Moore (1959), The shortest path through a maze.
+- E. W. Dijkstra (1959), A note on two problems in connexion with graphs, Numerische Mathematik 1, 269–271. DOI: 10.1007/BF01386390.
+- P. E. Hart, N. J. Nilsson, B. Raphael (1968), A Formal Basis for the Heuristic Determination of Minimum Cost Paths, IEEE TSSC 4(2), 100–107. DOI: 10.1109/TSSC.1968.300136.
+- 과제 공지: https://lec-algorithm.github.io/lecture/article/project-2026/
+- ChatGPT: 사용자와 주제·비교 기준·모델 범위 논의, 영상 대표 사례 선별, Python 구현 및 테스트·실험·그래프 초안 생성. 외부 소스 코드를 복사하지 않았으며 Python 표준 라이브러리와 Matplotlib을 사용했다. 제출 전 학생 본인이 실행 결과와 설명을 검토할 필요가 있다.
+
+## 추가 민감도 실험
+`python sensitivity.py`로 리치 선호 한계 6개 × 동적 무브 계수 6개를 독립적으로 변화시킨 36개 조건을 생성한다. 다른 무브 계수는 고정한다.
