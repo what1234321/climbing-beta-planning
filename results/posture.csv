@@ -1,0 +1,28 @@
+profile,model,algorithm,nodes,edges,path_found,cost,steps,expanded,hip_x,hip_y,gap,right_load,knee_demand,path
+flexible,fixed,BFS,2,0,False,inf,,1,,,,,,
+flexible,fixed,Dijkstra,2,0,False,inf,,1,,,,,,
+flexible,fixed,A*,2,0,False,inf,,1,,,,,,
+flexible,reach,BFS,100,349,True,1.027765,7,67,0.12,0.68,0.64777,0.65,0.40546,"(-0.08, 0.72);(-0.08, 0.68);(-0.04, 0.68);(0.0, 0.68);(0.04, 0.68);(0.08, 0.68);(0.12, 0.68)"
+flexible,reach,Dijkstra,100,349,True,1.027765,7,100,0.12,0.68,0.64777,0.65,0.40546,"(-0.08, 0.72);(-0.08, 0.68);(-0.04, 0.68);(0.0, 0.68);(0.04, 0.68);(0.08, 0.68);(0.12, 0.68)"
+flexible,reach,A*,100,349,True,1.027765,7,20,0.12,0.68,0.64777,0.65,0.40546,"(-0.08, 0.72);(-0.04, 0.72);(0.0, 0.72);(0.04, 0.72);(0.04, 0.68);(0.08, 0.68);(0.12, 0.68)"
+flexible,mechanics,BFS,100,349,True,1.167338,7,67,0.12,0.68,0.64777,0.65,0.40546,"(-0.08, 0.72);(-0.08, 0.68);(-0.04, 0.68);(0.0, 0.68);(0.04, 0.68);(0.08, 0.68);(0.12, 0.68)"
+flexible,mechanics,Dijkstra,100,349,True,1.167338,7,100,0.12,0.68,0.64777,0.65,0.40546,"(-0.08, 0.72);(-0.08, 0.68);(-0.04, 0.68);(0.0, 0.68);(0.04, 0.68);(0.08, 0.68);(0.12, 0.68)"
+flexible,mechanics,A*,100,349,True,1.167338,7,39,0.12,0.68,0.64777,0.65,0.40546,"(-0.08, 0.72);(-0.08, 0.68);(-0.04, 0.68);(0.0, 0.68);(0.04, 0.68);(0.08, 0.68);(0.12, 0.68)"
+long_reach,fixed,BFS,2,1,True,0.86214,1,2,-0.08,0.72,0.84214,0.4,0.17105,"(-0.08, 0.72)"
+long_reach,fixed,Dijkstra,2,1,True,0.86214,1,2,-0.08,0.72,0.84214,0.4,0.17105,"(-0.08, 0.72)"
+long_reach,fixed,A*,2,1,True,0.86214,1,2,-0.08,0.72,0.84214,0.4,0.17105,"(-0.08, 0.72)"
+long_reach,reach,BFS,71,283,True,0.86214,1,6,-0.08,0.72,0.84214,0.4,0.17105,"(-0.08, 0.72)"
+long_reach,reach,Dijkstra,71,283,True,0.86214,1,71,-0.08,0.72,0.84214,0.4,0.17105,"(-0.08, 0.72)"
+long_reach,reach,A*,71,283,True,0.86214,1,2,-0.08,0.72,0.84214,0.4,0.17105,"(-0.08, 0.72)"
+long_reach,mechanics,BFS,71,283,True,0.904904,1,6,-0.08,0.72,0.84214,0.4,0.17105,"(-0.08, 0.72)"
+long_reach,mechanics,Dijkstra,71,283,True,0.899923,2,71,-0.04,0.72,0.80225,0.45,0.0528,"(-0.08, 0.72);(-0.04, 0.72)"
+long_reach,mechanics,A*,71,283,True,0.899923,2,4,-0.04,0.72,0.80225,0.45,0.0528,"(-0.08, 0.72);(-0.04, 0.72)"
+limited_flex,fixed,BFS,2,0,False,inf,,1,,,,,,
+limited_flex,fixed,Dijkstra,2,0,False,inf,,1,,,,,,
+limited_flex,fixed,A*,2,0,False,inf,,1,,,,,,
+limited_flex,reach,BFS,23,62,False,inf,,22,,,,,,
+limited_flex,reach,Dijkstra,23,62,False,inf,,22,,,,,,
+limited_flex,reach,A*,23,62,False,inf,,22,,,,,,
+limited_flex,mechanics,BFS,23,62,False,inf,,22,,,,,,
+limited_flex,mechanics,Dijkstra,23,62,False,inf,,22,,,,,,
+limited_flex,mechanics,A*,23,62,False,inf,,22,,,,,,
